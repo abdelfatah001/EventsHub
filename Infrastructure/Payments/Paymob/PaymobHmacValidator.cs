@@ -32,6 +32,7 @@ namespace Application.Payments.Paymob
                 callBack.IsStandalonePayment +
                 callBack.IsVoided +
                 callBack.OrderId +
+                callBack.Owner +
                 callBack.Pending +
                 callBack.SourceDataPan +
                 callBack.SourceDataSubType +

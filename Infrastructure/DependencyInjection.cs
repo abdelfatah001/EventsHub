@@ -1,6 +1,7 @@
 ﻿using Application.Payments.Paymob;
 using Domain.Entities;
 using Domain.Interfaces;
+using Domain.Interfaces.PaymentService;
 using Infrastructure.DbContexts;
 using Infrastructure.Email;
 using Infrastructure.Repositories;
@@ -44,6 +45,13 @@ namespace Infrastructure
             services.AddScoped<IVerificationCodeRepo, VerificationCodeRepo>();
             services.AddScoped<IPasswordResetTokenRepo, PasswordResetTokenRepo>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IHmacValidator, PaymobHmacValidator>();
+
+            services.AddScoped<IPaymentRepo, PaymentRepo>();
+            services.AddScoped<ITicketRepo, TicketRepo>();
+            services.AddScoped<ITicketTypeRepo, TicketTypeRepo>();
+            services.AddScoped<IOrderRepo, OrderRepo>();
+            services.AddScoped<IOrderItemRepo, OrderItemRepo>();
 
             return services;
         }

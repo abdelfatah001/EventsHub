@@ -2,7 +2,11 @@
 using Application.EventCategories;
 using Application.EventOccurences;
 using Application.Events;
+using Application.Orders;
+using Application.Payments;
 using Application.ResetPasswordToken;
+using Application.Tickets;
+using Application.TicketTypes;
 using Application.Users;
 using Application.Vertification;
 using Domain.Entities;
@@ -27,6 +31,13 @@ namespace Application
             services.AddScoped<VerificationEmailBuilder>();
             services.AddScoped<IPasswordResetTokenService, PasswordResetTokenService>();
             services.AddScoped<IPasswordHasher<VertificationCode>, PasswordHasher<VertificationCode>>();
+
+            services.AddScoped<PaymobWebhookService>();
+
+            services.AddScoped<ITicketService, TicketService>();
+            services.AddScoped<ITicketGenerator, TicketGenerator>();
+            services.AddScoped<ITicketTypeService, TicketTypeService>();
+            services.AddScoped<IOrderService, OrderService>();
             // Add FluentValidation validators
 
             services.AddValidatorsFromAssemblyContaining<ApplicationAssemblyMarker>();

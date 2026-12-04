@@ -22,7 +22,7 @@ namespace Application.Tickets
             _ticketGenerator = ticketGenerator;
             _mapper = mapper;
         }
-        public async Task<IEnumerable<TicketResponseDto>?> GenerateTicketsAsync(int ticketTypeId, int orderItemId, int Amount)
+        public async Task GenerateTicketsAsync(int ticketTypeId, int orderItemId, int Amount)
         { // it doesn't add tickets to database, it just generate and tracked them as added
             if (ticketTypeId <= 0)
                 throw new ArgumentOutOfRangeException("Ticket type id must be a positive integer.");
@@ -45,26 +45,6 @@ namespace Application.Tickets
 
             var isAdded = await _repo.AddRangeAsync(tickets);
 
-            if (!isAdded)
-                return null;
-
-            // Map the generated tickets to TicketResponseDto
-            ICollection<TicketResponseDto> issuedtickets = new List<TicketResponseDto>();
-
-            foreach (var ticket in tickets)
-            {
-                var issuedTicket = new TicketResponseDto
-                {
-                    TicketCode = ticket.TicketCode,
-                    Price = ticketType.Price,
-                    TicketTypeName = ticketType.Name,
-                    IssuedAt = ticket.IssuedAt
-                };
-
-                issuedtickets.Add(issuedTicket);
-            }
-
-            return issuedtickets;
         }
 
 

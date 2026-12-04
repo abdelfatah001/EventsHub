@@ -8,17 +8,17 @@ using Domain.Interfaces.PaymentService;
 
 namespace Application.Payments
 {
-    public class PaymobWebhookService
+    public class PaymobWebhookService : IPaymobWebhookService
     {
         private readonly IHmacValidator _hmacValidator;
         private readonly IPaymentRepo _paymentRepo;
         private readonly ITicketService _ticketService;
-        private readonly TicketTypeService _ticketTypeService;
+        private readonly ITicketTypeService _ticketTypeService;
         private readonly IOrderService _orderService;
         private readonly IUnitOfWork _unitOfWork;
 
         public PaymobWebhookService(IHmacValidator hmacValidator, IPaymentRepo paymentRepo, 
-            ITicketService ticketService, TicketTypeService ticketTypeService,
+            ITicketService ticketService, ITicketTypeService ticketTypeService,
             IOrderService orderService, IUnitOfWork unitOfWork)
         {
             _hmacValidator = hmacValidator;
@@ -35,7 +35,7 @@ namespace Application.Payments
         /// updating the payment and order status. On successful payment, tickets
         /// are issued; otherwise, reserved tickets are released.
         /// </summary>
-        public async Task ProcessWebhookAsync(string hmac, PaymobCallback callback, string providerReference)
+        public async Task ProcessWebhookAsync(string hmac, PaymobCallback callback)
         {
 
             // validate the HMAC signature
@@ -45,7 +45,7 @@ namespace Application.Payments
                 throw new UnauthorizedAccessException("Invalid HMAC signature");
 
             // Idempotency check : check if payment exists and is already processed before
-            var payment = await _paymentRepo.GetPaymentByProviderReferenceAsync(providerReference);
+            var payment = await _paymentRepo.GetPaymentByProviderReferenceAsync(callback.OrderId.ToString());
 
             if (payment == null)
                 throw new KeyNotFoundException("Payment not found");

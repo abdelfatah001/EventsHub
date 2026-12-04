@@ -43,6 +43,9 @@ namespace Domain.Contracts
 
         [JsonPropertyName("order_id")]
         public int OrderId { get; set; }
+
+        [JsonPropertyName("owner")]
+        public int Owner { get; set; }
         public bool Pending { get; set; }
 
         [JsonPropertyName("source_data_pan")]

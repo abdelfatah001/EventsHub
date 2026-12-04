@@ -14,7 +14,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace EventsHub.Tests.Payments
+namespace EventsHub.Tests.PaymentTests
 {
     public class PaymobClientTests
     {
@@ -68,7 +68,7 @@ namespace EventsHub.Tests.Payments
                 StatusCode = System.Net.HttpStatusCode.OK,
                 Content = JsonContent.Create(new PaymobIntentionResponse
                 {
-                    Id = 12345,
+                    Id = "12345",
                     ClientSecret = "client_secret_example",
                     SpecialReference = "Order123"
                 })
@@ -76,7 +76,7 @@ namespace EventsHub.Tests.Payments
 
             var expectedResponse = new PaymobIntentionResponse
             {
-                Id = 12345,
+                Id = "12345",
                 ClientSecret = "client_secret_example",
                 SpecialReference = request.SpecialReference
             };

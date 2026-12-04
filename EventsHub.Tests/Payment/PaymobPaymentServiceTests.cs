@@ -53,7 +53,7 @@ namespace EventsHub.Tests.PaymentTests
 
             var IntentionResponse = new PaymobIntentionResponse
             {
-                Id = 12345,
+                Id = "12345",
                 ClientSecret = "test",
                 SpecialReference = paymentRequest.OrderId.ToString()
             };
@@ -84,7 +84,7 @@ namespace EventsHub.Tests.PaymentTests
 
             Assert.NotNull(result);
             Assert.Equal(expectedPaymentUrl, result.PaymentUrl);
-            Assert.Equal(IntentionResponse.Id.ToString(), result.ProviderReference);
+            Assert.Equal(IntentionResponse.IntentionOrderId.ToString(), result.ProviderReference);
             Assert.Equal(IntentionResponse.ClientSecret, result.ClientSecret);
 
 

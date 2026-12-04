@@ -18,12 +18,12 @@ namespace API.Controllers.UserControllers
         private readonly PaymobIntentService _paymobIntentService;
         private readonly IUserService _userService;
 
-        public OrderController(IOrderService orderService, PaymobIntentService paymobIntentService, IUserService userService)
+        public OrderController(IOrderService orderService, PaymobIntentService paymobIntentService, IUserService userService, OrderCheckout orderCheckout)
         {
             _orderService = orderService;
             _paymobIntentService = paymobIntentService;
             _userService = userService;
-            _orderCheckout = new OrderCheckout(_orderService, _paymobIntentService);
+            _orderCheckout = orderCheckout;
 
         }
 

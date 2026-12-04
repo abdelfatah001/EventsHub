@@ -4,7 +4,10 @@ namespace Infrastructure.Payments.Paymob.DTOs
 {
     public class PaymobIntentionResponse
     {
-        public int Id { get; set; }
+        public string Id { get; set; }
+
+        [JsonPropertyName("intention_order_id")]
+        public int IntentionOrderId { get; set; }
 
         [JsonPropertyName("client_secret")]
         public string ClientSecret { get; set; } = string.Empty;

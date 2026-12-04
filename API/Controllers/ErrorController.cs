@@ -24,6 +24,7 @@ namespace API.Controllers
                     ArgumentException ex => BadRequest(new { message = ex.Message }),
                     BusinessException ex => Conflict(new { message = ex.Message }),  // Error 409
                     InvalidOperationException ex => Conflict(new { message = ex.Message }),
+                    UnauthorizedAccessException ex => StatusCode(403, new { message = ex.Message }),
 
                     // else
                     _ => StatusCode(500, new { message = "An unexpected error occurred." })

@@ -52,7 +52,7 @@ namespace Infrastructure.Payments.Paymob
             return new PaymentResult
             {
                 PaymentUrl = paymentUrl,
-                ProviderReference = intention.Id.ToString(),
+                ProviderReference = intention.IntentionOrderId.ToString(),
                 ClientSecret = intention.ClientSecret
             };
         }

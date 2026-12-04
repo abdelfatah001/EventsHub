@@ -168,7 +168,11 @@ namespace EventsHub.Tests.Controllers
                 new User
                 {
                     Id = 1,
-                    Email = email
+                    FirstName = "Test",
+                    LastName = "LastName",
+                    Email = email, 
+                    Role = Domain.Enums.enUserRole.User, 
+                    Phone = "01234567890",
                 } : null;
 
             var storedToken = (IsTokenExisted)?
