@@ -24,7 +24,7 @@ namespace Application.Payments
         /// the configured payment provider, and stores the provider reference for
         /// later webhook-based payment verification.
         /// </summary>
-        public async Task<PaymentResult> CreatePaymentIntentAsync(PaymentRequest paymentRequest)
+        public async Task<PaymentResult> InitiateOrderPaymentAsync(PaymentRequest paymentRequest)
         {
 
             var payment = new Payment
@@ -40,9 +40,6 @@ namespace Application.Payments
             };
             
             await _paymentRepo.AddPaymentAsync(payment);
-
-            await _unitOfWork.SaveChangesAsync();
-
 
             var paymentIntent = await _paymentService.CreatePaymentAsync(paymentRequest);
 

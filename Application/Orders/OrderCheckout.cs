@@ -37,7 +37,7 @@ namespace Application.Orders
                 CustomerPhone = user.Phone 
             };
 
-            var paymentResult = await _paymobIntentService.CreatePaymentIntentAsync(paymentRequest);
+            var paymentResult = await _paymobIntentService.InitiateOrderPaymentAsync(paymentRequest);
 
             return new CheckoutResult
             {

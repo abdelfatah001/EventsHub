@@ -68,10 +68,10 @@ namespace Application.Payments
 
                 if (callback.Success)
                 {
-
+                    // can be improved 
                     foreach (var item in order.OrderItems)
                     {
-                        await _ticketService.AddTicketsAsync(item.TicketTypeId, item.Id, item.Quantity);
+                        await _ticketService.GenerateTicketsAsync(item.TicketTypeId, item.Id, item.Quantity);
                     }
 
                     order.Status = Domain.Enums.enOrderStatus.Paid;

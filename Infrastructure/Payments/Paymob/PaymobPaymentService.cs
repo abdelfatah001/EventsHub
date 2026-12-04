@@ -1,18 +1,19 @@
-﻿using Domain.Contracts;
+﻿using Application.Payments.Paymob;
+using Domain.Contracts;
 using Domain.Entities;
 using Domain.Interfaces.PaymentService;
 using Infrastructure.Payments.Paymob.DTOs;
 using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 
-namespace Application.Payments.Paymob
+namespace Infrastructure.Payments.Paymob
 {
     public class PaymobPaymentService : IPaymentService
     {
         private readonly PaymobOptions _options;
-        private readonly PaymobClient _paymobClient;
+        private readonly IPaymobClient _paymobClient;
 
-        public PaymobPaymentService(IOptions<PaymobOptions> options, PaymobClient paymobClient)
+        public PaymobPaymentService(IOptions<PaymobOptions> options, IPaymobClient paymobClient)
         {
             _options = options.Value;
             _paymobClient = paymobClient;
@@ -22,7 +23,7 @@ namespace Application.Payments.Paymob
         {
             var intentionRequest = new PaymobIntentionRequest
             {
-                Amount = (int)(request.Amount * 100), // Convert to cents
+                AmountCents = (int)(request.Amount * 100), // Convert to cents
                 Currency = request.Currency,
                 PaymentMethods = _options.CardIntegrationId,
 
@@ -36,8 +37,12 @@ namespace Application.Payments.Paymob
                 }
             };
 
-            var intention = await _paymobClient.CreatePaymentIntentionAsync(intentionRequest);
+            var intention = await _paymobClient.CreatePaymentIntentAsync(intentionRequest);
 
+            if (intention == null)
+            {
+                throw new Exception("Paymob API error.");
+            }
 
             var paymentUrl =
                 $"https://accept.paymob.com/unifiedcheckout/" +

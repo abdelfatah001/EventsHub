@@ -5,7 +5,7 @@ namespace Infrastructure.Payments.Paymob.DTOs
     public class PaymobIntentionRequest
     {
         [JsonPropertyName("amount")]
-        public int Amount { get; set; }
+        public int AmountCents { get; set; }
 
         [JsonPropertyName("currency")]
         public string Currency { get; set; } = "EGP";

@@ -4,7 +4,7 @@ namespace Application.Tickets
 {
     public interface ITicketService
     {
-        Task<IEnumerable<TicketResponseDto>> AddTicketsAsync(int ticketTypeId, int orderItemId, int Amount);
+        Task<IEnumerable<TicketResponseDto>> GenerateTicketsAsync(int ticketTypeId, int orderItemId, int Amount);
 
         Task<IEnumerable<TicketDetailedResponseDto>> GetAllByTicketTypeIdAsync(int ticketTypeId);
 

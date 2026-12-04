@@ -15,7 +15,7 @@ namespace Application.Tickets
             _ticketRepo = ticketRepo;
         }
 
-        public async Task<Ticket> GenerateTicket(int ticketTypeId, int orderItemId, int order)
+        public async Task<Ticket> GenerateTicketInstance(int ticketTypeId, int orderItemId, int order)
         {
 
             var fixedCode = await GenerateTicketCode(ticketTypeId);

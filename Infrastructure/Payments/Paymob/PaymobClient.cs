@@ -1,11 +1,12 @@
-﻿using Infrastructure.Payments.Paymob.DTOs;
+﻿using Infrastructure.Payments.Paymob;
+using Infrastructure.Payments.Paymob.DTOs;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using System.Net.Http.Headers;
 
 namespace Application.Payments.Paymob
 {
-    public class PaymobClient
+    public class PaymobClient : IPaymobClient
     {
         private readonly HttpClient _httpClient;
         private readonly PaymobOptions _paymobOptions;
@@ -16,7 +17,7 @@ namespace Application.Payments.Paymob
             _paymobOptions = paymobOptions;
         }   
 
-        public async Task<PaymobIntentionResponse> CreatePaymentIntentionAsync(
+        public async Task<PaymobIntentionResponse> CreatePaymentIntentAsync(
             PaymobIntentionRequest request, CancellationToken cancellationToken = default)
         {
             // Serializing the request object to JSON
@@ -44,11 +45,13 @@ namespace Application.Payments.Paymob
                     $"Response: {responseContent}");
             }
 
-            var result = JsonSerializer.Deserialize<PaymobIntentionResponse>(responseContent);
+            var result = JsonSerializer.Deserialize<PaymobIntentionResponse>(
+                responseContent,
+                new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
             return result ?? 
                 throw new InvalidOperationException("Paymob returned an empty intention response.");
         }
 
     }
-    }
+}
