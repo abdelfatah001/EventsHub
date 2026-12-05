@@ -10,17 +10,21 @@ namespace Application.EventOccurences
 {
     public class EventOccurenceService : IEventOccurenceService
     {
-        private readonly IEventOccurenceRepo _occurenceRepo; 
+        private readonly IEventOccurenceRepo _occurenceRepo;
         private readonly IEventRepo _eventRepo;
         private readonly IHallRepo _hallRepo;
+        private readonly ITicketTypeRepo _ttRepo;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        
-        public EventOccurenceService(IEventOccurenceRepo occurenceRepo, IEventRepo eventRepo, IHallRepo repo, IUnitOfWork unitOfWork, IMapper mapper)
+
+        public EventOccurenceService
+            (IEventOccurenceRepo occurenceRepo, IEventRepo eventRepo, IHallRepo repo,
+            ITicketTypeRepo ttRepo, IUnitOfWork unitOfWork, IMapper mapper)
         {
             _occurenceRepo = occurenceRepo;
             _eventRepo = eventRepo;
             _hallRepo = repo;
+            _ttRepo = ttRepo;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
@@ -53,7 +57,7 @@ namespace Application.EventOccurences
 
                 if (!avaliable)
                     throw new BusinessException($"Hall with Id {newOccurence.HallId} is not avaliable from {newOccurence.StartAt} to {newOccurence.EndAt}");
-            
+
                 var occurence = await _occurenceRepo.AddAsync(_mapper.Map<EventOccurence>(newOccurence));
 
                 await _unitOfWork.SaveChangesAsync();
@@ -64,7 +68,7 @@ namespace Application.EventOccurences
             }
             catch
             {
-                await _unitOfWork.RollbackTransactionAsync();   
+                await _unitOfWork.RollbackTransactionAsync();
                 throw;
             }
 
@@ -137,6 +141,20 @@ namespace Application.EventOccurences
             occurence.Status = updatedOccurence.Status;
 
             return await _occurenceRepo.UpdateAsync(occurence);
+        }
+
+        public async Task<bool> IsOrganizerOwnsOccurence(int organizerId, int occurenceId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(organizerId);
+
+            var organizerIdOfOccurence = await _occurenceRepo.GetOrganizerIdOfOccurence(occurenceId);
+
+            if (organizerIdOfOccurence == 0)
+                throw new KeyNotFoundException($"Event occurence with ID {occurenceId} does not exist.");
+
+            return organizerIdOfOccurence == organizerId;
+
+
         }
 
     }

@@ -6,15 +6,18 @@ namespace Application.Tickets
     {
         Task GenerateTicketsAsync(int ticketTypeId, int orderItemId, int Amount);
 
-        Task<IEnumerable<TicketDetailedResponseDto>> GetAllByTicketTypeIdAsync(int ticketTypeId);
+        Task<IEnumerable<TicketResponseDto>> GetAllByTicketTypeIdAsync(int ticketTypeId);
 
-        Task<IEnumerable<TicketDetailedResponseDto>> GetAllByOrderItemIdAsync(int orderItemId);
+        Task<IEnumerable<TicketResponseDto>> GetAllByOrderIdAsync(int orderId);
 
-        Task<TicketDetailedResponseDto> GetByIdAsync(int ticketId);
+        Task<TicketResponseDto> GetByIdAsync(int ticketId);
 
-        Task<TicketDetailedResponseDto?> GetByTicketCodeAsync(string ticketCode);
+        Task<TicketResponseDto?> GetByTicketCodeAsync(string ticketCode);
 
         Task<bool> DeactivateTicket (int ticketId); // make it used
+
+        Task<bool> IsTicketOwnedByUserAsync(int ticketId, int userId);
+
 
     }
 }

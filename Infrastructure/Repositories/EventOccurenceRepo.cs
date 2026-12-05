@@ -86,5 +86,18 @@ namespace Infrastructure.Repositories
                 .AnyAsync(h => h.HallId == hallId && h.StartDate > now);
         }
 
+        public async Task<int> GetOrganizerIdOfOccurence(int occurenceId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(occurenceId, nameof(occurenceId));
+            
+            return await _context.EventOccurences
+                .AsNoTracking()
+                .Where(o => o.Id == occurenceId)
+                .Select(o => o.Event.OrganizerId)
+                .FirstOrDefaultAsync();
+
+        }
+
+
     }
 }

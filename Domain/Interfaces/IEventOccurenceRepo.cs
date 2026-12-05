@@ -17,5 +17,7 @@ namespace Domain.Interfaces
         // to ensure is that hall booked in future or not to deactivate it
         Task<bool> IsHallBooked(int hallId);
 
+        Task<int> GetOrganizerIdOfOccurence(int occurenceId);
+
     }
 }

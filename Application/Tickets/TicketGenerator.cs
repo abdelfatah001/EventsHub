@@ -19,11 +19,12 @@ namespace Application.Tickets
         {
 
             var fixedCode = await GenerateTicketCode(ticketTypeId);
+
             return new Ticket
             {
                 OrderItemId = orderItemId,
                 TicketTypeId = ticketTypeId,
-                TicketCode = fixedCode + " - " + order.ToString(),
+                TicketCode = fixedCode ,
                 Status = enTicketStatus.Sold,
                 IssuedAt = DateTime.Now
             };
@@ -36,10 +37,11 @@ namespace Application.Tickets
             while (true)
             {
                 ticketCode = 
-                    $"TKT- {ticketTypeId} - {DateTime.Today}";
+                    $"TKT- {ticketTypeId} - {Guid.NewGuid():D}";
 
                 if (await _ticketRepo.IsCodeUniqueAsync(ticketCode))
                     return ticketCode;
+                
             }
         }
     }

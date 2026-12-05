@@ -15,6 +15,9 @@ namespace Application.TicketTypes
 
         Task<TicketTypeResponseDto> GetByIdAsync(int id);
 
+        Task<bool> IsOrganizerOwnsTicketType(int organizerId, int tickeTypeId);
+
+
         Task<bool> UpdateAsync (int id, UpdateTicketTypeDto updateTicketType);
 
         Task ReleaseReservedTickets (int ticketTypeId, int quantity);

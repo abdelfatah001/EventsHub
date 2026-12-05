@@ -60,6 +60,18 @@ namespace Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<int> GetOrganizerIdOfTheEvent(int eventId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(eventId, nameof(eventId));
+
+            return await _context.Events
+                .AsNoTracking()
+                .Where(e => e.Id == eventId)
+                .Select(e => e.OrganizerId)
+                .FirstOrDefaultAsync();
+        }
+
+
         public async Task<bool> DeleteAsync(Event @event)
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(@event.Id, nameof(@event.Id));

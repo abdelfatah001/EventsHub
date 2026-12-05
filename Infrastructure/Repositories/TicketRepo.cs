@@ -24,13 +24,13 @@ namespace Infrastructure.Repositories
             return true;
         }
 
-        public async Task<IEnumerable<Ticket>> GetAllByOrderItemIdAsync(int orderItemId)
+        public async Task<IEnumerable<Ticket>> GetAllByOrderIdAsync(int orderId)
         {
-            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(orderItemId);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(orderId);
 
             return await _context.Tickets
                 .AsNoTracking()
-                .Where(x => x.OrderItemId == orderItemId)
+                .Where(x => x.OrderItem!.OrderId == orderId)
                 .ToListAsync();
         }
 
@@ -60,6 +60,18 @@ namespace Infrastructure.Repositories
             return await _context.Tickets
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.TicketCode == ticketCode);
+        }
+
+        public async Task<int?> GetUserIdOfTheTicket(int ticketId)
+        {
+          ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ticketId);
+
+           return await _context.Tickets
+                .AsNoTracking()
+                .Where(t => t.Id == ticketId)
+                .Select(t => (int?)t.OrderItem!.Order!.UserId)
+                .FirstOrDefaultAsync();
+
         }
 
         public async Task<bool> UpdateAsync(Ticket ticket)

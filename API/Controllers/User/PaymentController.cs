@@ -1,6 +1,7 @@
 ﻿using API.DTOs.Payments;
 using Application.Payments;
 using Domain.Contracts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
@@ -16,7 +17,6 @@ namespace API.Controllers.UserControllers
         {
             _webhookService = webhookService;
         }
-
 
         [HttpPost("webhook")]
         public async Task<IActionResult> HandleWebhookAsync(

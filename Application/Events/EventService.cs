@@ -103,6 +103,17 @@ namespace Application.Events
             return await _eventRepo.ExistsAsync(eventId);
         }
 
+        public async Task<bool> IsOrganizerOwnsEvent(int organizerId, int eventId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(organizerId);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(eventId);
+
+            var organizerIdOfEvent = await _eventRepo.GetOrganizerIdOfTheEvent(eventId);
+
+            return organizerIdOfEvent == organizerId;
+
+        }
+
 
     }
 }

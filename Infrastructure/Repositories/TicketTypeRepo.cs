@@ -108,5 +108,16 @@ namespace Infrastructure.Repositories
                 .FirstOrDefaultAsync();
 
         }
+
+        public async Task<int> GetOrganizerIdOfTheTicketType(int ticketTypeId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ticketTypeId);
+
+            return await _context.TicketTypes
+                .Where(x => x.Id == ticketTypeId)
+                .Select(x => x.Occurence!.Event.OrganizerId)
+                .FirstOrDefaultAsync();
+        }
+
     }
 }

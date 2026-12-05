@@ -117,5 +117,17 @@ namespace Application.TicketTypes
             return await _repo.UpdateAsync(ticketType);
 
         }
+
+        public async Task<bool> IsOrganizerOwnsTicketType(int organizerId, int ticketTypeId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(organizerId);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ticketTypeId);
+
+            var organizerIdOfTicketType = await _repo.GetOrganizerIdOfTheTicketType(ticketTypeId);
+
+
+            return organizerIdOfTicketType == organizerId;
+
+        }
     }
 }

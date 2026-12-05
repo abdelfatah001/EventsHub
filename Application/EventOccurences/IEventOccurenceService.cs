@@ -11,5 +11,8 @@ namespace Application.EventOccurences
         Task<IEnumerable<OccurenceResponseDto>> GetAllAsync();
         Task<IEnumerable<OccurenceResponseDto>> GetAllByEventIdAsync(int eventId);
         Task<bool> UpdateAsync(int Id, UpdateOccurenceDto eventOccurence);
+
+        Task<bool> IsOrganizerOwnsOccurence(int organizerId, int occurenceId);
+
     }
 }

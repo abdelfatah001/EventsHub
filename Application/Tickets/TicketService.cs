@@ -6,6 +6,7 @@ using Domain.Exceptions;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Collections.Generic;
+using System.Runtime.ConstrainedExecution;
 
 namespace Application.Tickets
 {
@@ -48,45 +49,45 @@ namespace Application.Tickets
         }
 
 
-        public async Task<IEnumerable<TicketDetailedResponseDto>> GetAllByOrderItemIdAsync(int orderItemId)
+        public async Task<IEnumerable<TicketResponseDto>> GetAllByOrderIdAsync(int orderId)
         {
-            if (orderItemId <= 0)
-                throw new ArgumentOutOfRangeException(nameof(orderItemId), orderItemId, "Order item id must be a positive integer.");
+            if (orderId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(orderId), orderId, "Order id must be a positive integer.");
 
-            var tickets = await _repo.GetAllByOrderItemIdAsync(orderItemId);
+            var tickets = await _repo.GetAllByOrderIdAsync(orderId);
 
-            return _mapper.Map<IEnumerable<TicketDetailedResponseDto>>(tickets);
+            return _mapper.Map<IEnumerable<TicketResponseDto>>(tickets);
         }
 
-        public async Task<IEnumerable<TicketDetailedResponseDto>> GetAllByTicketTypeIdAsync(int ticketTypeId)
+        public async Task<IEnumerable<TicketResponseDto>> GetAllByTicketTypeIdAsync(int ticketTypeId)
         {
             if (ticketTypeId <= 0)
                 throw new ArgumentOutOfRangeException(nameof(ticketTypeId), ticketTypeId, "Ticket type id must be a positive integer.");
 
             var tickets = await _repo.GetAllByTicketTypeIdAsync(ticketTypeId);
 
-            return _mapper.Map<IEnumerable<TicketDetailedResponseDto>>(tickets);
+            return _mapper.Map<IEnumerable<TicketResponseDto>>(tickets);
         }
 
-        public async Task<TicketDetailedResponseDto> GetByIdAsync(int ticketId)
+        public async Task<TicketResponseDto> GetByIdAsync(int ticketId)
         {
             if (ticketId <= 0)
                 throw new ArgumentOutOfRangeException(nameof(ticketId), ticketId, "Ticket id must be a positive integer.");
 
             var ticket = await _repo.GetByIdAsync(ticketId);
 
-            return _mapper.Map<TicketDetailedResponseDto>(ticket);
+            return _mapper.Map<TicketResponseDto>(ticket);
         }   
         
         
-        public async Task<TicketDetailedResponseDto?> GetByTicketCodeAsync(string ticketCode)
+        public async Task<TicketResponseDto?> GetByTicketCodeAsync(string ticketCode)
         {
             if (ticketCode is null)
                 throw new ArgumentNullException(ticketCode, "Ticket code can't be null.");
 
             var ticket = await _repo.GetByTicketCodeAsync(ticketCode);
 
-            return _mapper.Map<TicketDetailedResponseDto>(ticket);
+            return _mapper.Map<TicketResponseDto>(ticket);
         }
 
         public async Task<bool> DeactivateTicket(int ticketId)
@@ -104,6 +105,22 @@ namespace Application.Tickets
             return await _repo.UpdateAsync(ticket);
         }
 
-     
+        public async Task<bool> IsTicketOwnedByUserAsync(int ticketId, int userId)
+        {
+            if (ticketId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(ticketId), ticketId, "Ticket id must be a positive integer.");
+
+            if (userId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(userId), userId, "User id must be a positive integer.");
+
+            var ticketUserId = await _repo.GetUserIdOfTheTicket(ticketId);
+
+            if (ticketUserId is null)
+                throw new KeyNotFoundException($"Ticket with ID {ticketId} does not exist.");
+
+            return ticketUserId == userId;
+        }
+
+
     }
 }
